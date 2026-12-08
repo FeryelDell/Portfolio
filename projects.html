@@ -30,8 +30,54 @@
     <section class="content-box">
       <div class="content" style="flex-direction: column; align-items: flex-start;">
         
+        <!-- Top Section: Text on Left, Images on Right -->
+        <div style="display: flex; flex-direction: row-reverse; gap: 2rem; width: 100%; flex-wrap: wrap; align-items: center;">
+          
+          <!-- Text Block -->
+          <div class="text" style="flex: 1.5; min-width: 300px;">
+            <h2>Biedronka Lootbook (Receipt OCR &amp; Nutrition Analytics)</h2>
+            
+            <p><strong>Tech Stack:</strong> Python | FastAPI | Patchright (Playwright) | Tesseract OCR | pypdfium2 | HTML5 Canvas (2D Physics) | Chart.js | Tailwind CSS</p>
+            
+            <p><strong>The Objective:</strong> To automate personal grocery tracking by extracting structured line-item data from digital PDF receipts and turning raw spending records into an interactive, game-inspired nutrition and inflation dashboard.</p>
+            
+            <p><strong>Core Technical Achievements:</strong></p>
+            <ul>
+              <li><strong>Resilient Browser Automation:</strong> Engineered an automated Patchright (Playwright) scraper with isolated per-profile browser contexts to handle SSO authentication, consent banners, and Turnstile verification, caching session cookies with automatic expiry refresh and retry backoff.</li>
+              <li><strong>Dual-Pass Self-Verifying OCR:</strong> Rendered 300-DPI receipt PDFs using <code>pypdfium2</code> and Polish Tesseract (<code>--psm 6</code>), automatically triggering a custom spatial bounding-box fallback (<code>--psm 11</code>) that reconstructs rows by Y-coordinates whenever parsed sums deviate from API totals—achieving 100% receipt total reconciliation.</li>
+              <li><strong>Data Canonicalization &amp; Unit Engine:</strong> Built a FastAPI backend using regex pipelines and 12-factor <code>.env</code> configuration to normalize clipped OCR product strings, compute ISO weekly/monthly trends, and convert packs/weights into physical units (eggs, kg, pcs).</li>
+              <li><strong>Interactive Indie-Game UI &amp; 2D Physics:</strong> Designed a twilight-themed frontend featuring a custom zero-dependency HTML5 Canvas physics sandbox (gravity, drag-and-throw impulse collisions), a 6-period staple consistency heatmap, a unit-price inflation tracker, and a zero-config synthetic Demo Mode.</li>
+            </ul>
+
+            <!-- Repository Link -->
+            <p style="margin-top: 25px; margin-bottom: 25px;">
+              <strong>Source Code &amp; Demo Mode:</strong> Explore the full ETL pipeline, OCR engine, and interactive dashboard here:
+              <br>
+              <a href="https://github.com/FeryelDell/biedronka-lootbook" target="_blank" rel="noopener noreferrer" class="github-link">View on GitHub</a>
+            </p>
+          </div>
+
+          <!-- Image Block (1 Hero + 2x1 Grid + 1 Feature Bottom) -->
+          <div class="image" style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 1rem;">
+            <img src="images/biedronka-health-pulse.png" onclick="openModal(this.src)" style="cursor: pointer; width: 100%; border-radius: 8px;" alt="Biedronka Lootbook — Health & Habit Pulse Dashboard" class="modal-trigger">
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+              <img src="images/biedronka-basket-inventory.png" onclick="openModal(this.src)" style="cursor: pointer; width: 100%; border-radius: 8px;" alt="2D Canvas Physics Haul Basket & Collectible Food Inventory" class="modal-trigger">
+              <img src="images/biedronka-consistency-heatmap.png" onclick="openModal(this.src)" style="cursor: pointer; width: 100%; border-radius: 8px;" alt="6-Period Staple Consistency Heatmap" class="modal-trigger">
+            </div>
+
+            <img src="images/biedronka-receipt-modal.png" onclick="openModal(this.src)" style="cursor: pointer; width: 100%; border-radius: 8px;" alt="Interactive Digital Receipt Inspector with Line-Item Discounts" class="modal-trigger">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="content-box">
+      <div class="content" style="flex-direction: column; align-items: flex-start;">
+        
         <!-- Top Section: Images on Left, Text on Right -->
-        <div style="display: flex; gap: 2rem; width: 100%; flex-wrap: wrap; align-items: center;">
+        <div style="display: flex; flex-direction: row-reverse; gap: 2rem; width: 100%; flex-wrap: wrap; align-items: center;">
           
           <!-- Image Block (Now on the Left) -->
           <div class="image" style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 1.5rem;">
@@ -162,7 +208,7 @@
       <div class="content" style="flex-direction: column; align-items: flex-start;">
         
         <!-- Top Section: Text on Left, Images on Right -->
-        <div style="display: flex; gap: 2rem; width: 100%; flex-wrap: wrap; align-items: center;">
+        <div style="display: flex; flex-direction: row-reverse; gap: 2rem; width: 100%; flex-wrap: wrap; align-items: center;">
           
           <!-- Text Block (Now on the Left) -->
           <div class="text" style="flex: 1.5; min-width: 300px;">
